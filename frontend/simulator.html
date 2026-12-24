@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Sensor Simulator</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        .app-content { display: flex; flex-direction: column; gap: 16px; }
+        .sim-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        .sim-form * { font: inherit; padding: 8px; }
+        .sim-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .sim-table td, .sim-table th { padding: 8px; border-bottom: 1px solid var(--color-surface-subtle); }
+    </style>
+</head>
+<body data-active-page="simulator">
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+        <div class="app-main-wrapper">
+            <div id="header-container"></div>
+            <main class="app-content">
+                <h1>Sensor Simulator</h1>
+                <section class="ui-card">
+                    <p id="simState" role="status">Connecting…</p>
+                    <h2 id="latest">--</h2>
+                </section>
+                <section class="ui-card">
+                    <h2>Manual reading</h2>
+                    <form class="sim-form" id="manualForm">
+                        <select name="sensor" aria-label="Sensor"><option value="soil_moisture">Soil moisture (%)</option><option value="soil_nitrogen">Nitrogen (mg/kg)</option><option value="soil_phosphorus">Phosphorus (mg/kg)</option><option value="soil_potassium">Potassium (mg/kg)</option><option value="soil_ph">Soil pH</option><option value="air_temperature">Air temperature (°C)</option><option value="light">Light (lux)</option><option value="motion">Motion (0 or 1)</option></select>
+                        <select name="field" aria-label="Field"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+                        <input type="number" name="value" step="0.1" placeholder="Value" required>
+                        <button type="submit">Send</button>
+                        <span id="sendResult" role="status"></span>
+                    </form>
+                </section>
+                <section class="ui-card">
+                    <h2>Recent readings</h2>
+                    <table class="sim-table">
+                        <thead><tr><th>Time</th><th>Field</th><th>Sensor</th><th>Value</th><th>Source</th></tr></thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </section>
+            </main>
+            <div id="footer-container"></div>
+        </div>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/simulator.js"></script>
+</body>
+</html>

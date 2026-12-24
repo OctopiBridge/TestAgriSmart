@@ -1,0 +1,247 @@
+/* ==========================================================================
+   SmartAgri / AgriSmart — Login & Registration Page Styles
+   Built on top of frontend/css/common.css theme tokens
+   ========================================================================== */
+
+body {
+    position: relative;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--color-text);
+    background-color: #123a25;
+    /* Free-to-use farm field photo from Unsplash */
+    background-image:
+        linear-gradient(135deg, rgba(8, 32, 20, 0.72) 0%, rgba(15, 56, 34, 0.45) 55%, rgba(8, 32, 20, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: calc(var(--radius-card) + 6px);
+    box-shadow: 0 24px 60px rgba(4, 20, 12, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-header {
+    background: linear-gradient(135deg, rgba(15, 82, 56, 0.95) 0%, rgba(45, 106, 79, 0.9) 100%);
+    color: var(--color-on-primary);
+    text-align: center;
+    padding: 32px 24px 26px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-on-primary);
+    margin-bottom: 8px;
+    text-shadow: 0 2px 14px rgba(4, 20, 12, 0.3);
+}
+
+.tagline {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-on-primary-container);
+    line-height: 1.45;
+}
+
+.login-form-container {
+    padding: 30px 28px;
+    position: relative;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    background: var(--color-surface-card);
+    box-shadow: 0 0 0 3px var(--color-secondary-container);
+}
+
+.form-group input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.login-btn:hover {
+    background: var(--color-primary-container);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(15, 82, 56, 0.22);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Toggle section */
+.register-section,
+.toggle-section {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-surface-subtle);
+}
+
+.register-section p,
+.toggle-section p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.register-section a,
+.toggle-section a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.register-section a:hover,
+.toggle-section a:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Form toggle animations */
+.login-form {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.login-form.inactive {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 28px;
+    top: 30px;
+}
+
+.login-form.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    position: relative;
+}
+
+/* Feedback message */
+.feedback-message {
+    margin-top: 18px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: center;
+    display: none;
+}
+
+.feedback-message.show {
+    display: block;
+    animation: fadeInUp 0.25s ease-out;
+}
+
+.feedback-message.success {
+    background: var(--color-status-normal-bg);
+    color: var(--color-status-normal);
+    border: 1px solid rgba(21, 128, 61, 0.35);
+}
+
+.feedback-message.error {
+    background: var(--color-status-critical-bg);
+    color: var(--color-status-critical);
+    border: 1px solid rgba(185, 28, 28, 0.35);
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.9rem;
+    }
+
+    .main-header {
+        padding: 24px 16px 20px;
+    }
+
+    .login-form-container {
+        padding: 24px 18px;
+    }
+
+    .login-form.inactive {
+        inset-inline: 18px;
+        top: 24px;
+    }
+}
